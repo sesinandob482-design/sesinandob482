@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F2A44">
+  <meta name="description" content="77 Birch Court, Unit 4 — a 2 bed, 1 bath condo in Riverside Heights, Sacramento. Listed at $315,000.">
+  <title>77 Birch Court, Unit 4 · Riverside Heights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1F2A44;
+      --navy-deep: #151D31;
+      --gold: #C9A227;
+      --paper: #F5F6F8;
+      --white: #ffffff;
+      --ink: #222735;
+      --muted: #5B6275;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 6%;
+      color: var(--white);
+      transition: background .5s var(--ease), padding .5s var(--ease), box-shadow .5s var(--ease);
+    }
+    .site-header.is-scrolled {
+      background: rgba(31, 42, 68, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 6%;
+      box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .5);
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+    .brand span { color: var(--gold); }
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .02em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform .8s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(201, 162, 39, .7); }
+    .btn:hover::after { transform: translateX(120%); }
+    .btn svg { width: 16px; height: 16px; transition: transform .4s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn:focus-visible, .photo:focus-visible, .lightbox button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--navy-deep);
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transform: scale(1.18);
+      animation: kenburns 22s var(--ease) forwards;
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(21, 29, 49, .55) 0%, rgba(21, 29, 49, 0) 28%),
+        linear-gradient(0deg, rgba(21, 29, 49, .96) 0%, rgba(21, 29, 49, .7) 45%, rgba(21, 29, 49, .2) 80%);
+    }
+    .hero-inner {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 6% 64px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.6rem, 7.5vw, 6rem);
+      line-height: 1.02;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .line { display: block; overflow: hidden; padding-bottom: .08em; }
+    .line > span {
+      display: block;
+      transform: translateY(110%);
+      animation: rise 1.2s var(--ease) forwards;
+    }
+    .line:nth-child(2) > span { animation-delay: .15s; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+    }
+    .price {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+    .price small {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--sans);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .7);
+    }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .facts li {
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .06);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-size: .92rem;
+      font-weight: 500;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 1s var(--ease) forwards;
+    }
+    .d1 { animation-delay: .1s; }
+    .d2 { animation-delay: .45s; }
+    .d3 { animation-delay: .65s; }
+    .d4 { animation-delay: .85s; }
+    .scroll-cue {
+      position: absolute;
+      right: 6%;
+      bottom: 64px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, .7);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      text-decoration: none;
+    }
+    .scroll-cue::after {
+      content: "";
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: drip 2.2s var(--ease) infinite;
+      transform-origin: top;
+    }
+
+    /* Sections */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 6% 72px;
+    }
+    section { margin-bottom: 112px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 36px;
+    }
+    .section-head .eyebrow { margin-bottom: 12px; }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.015em;
+      color: var(--navy);
+      text-wrap: balance;
+    }
+    .section-note { margin: 0; color: var(--muted); max-width: 340px; text-wrap: pretty; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 220px;
+      gap: 14px;
+    }
+    .photo {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--navy);
+      cursor: zoom-in;
+      font: inherit;
+      text-align: left;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
+    }
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(21, 29, 49, .75), rgba(21, 29, 49, 0) 50%);
+      opacity: .7;
+      transition: opacity .6s var(--ease);
+    }
+    .photo .caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--white);
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .01em;
+    }
+    .photo .caption svg {
+      width: 18px;
+      height: 18px;
+      opacity: 0;
+      transform: translate(-6px, 6px);
+      transition: opacity .5s var(--ease), transform .5s var(--ease);
+      color: var(--gold);
+    }
+    .photo:hover img, .photo:focus-visible img { transform: scale(1.07); }
+    .photo:hover::after { opacity: 1; }
+    .photo:hover .caption svg, .photo:focus-visible .caption svg { opacity: 1; transform: none; }
+    .g-front { grid-column: span 2; grid-row: span 2; }
+    .g-living { grid-column: span 2; }
+    .g-balcony { grid-column: span 2; }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 1s var(--ease), transform 1s var(--ease);
+      transition-delay: var(--delay, 0s);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .photo.reveal { transform: translateY(36px) scale(.97); }
+    .photo.reveal.is-visible { transform: none; }
+
+    /* Features */
+    .features-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .features {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid rgba(31, 42, 68, .14);
+    }
+    .features li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 4px;
+      border-bottom: 1px solid rgba(31, 42, 68, .14);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: padding-left .5s var(--ease);
+    }
+    .features li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 1px;
+      width: 100%;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .7s var(--ease);
+    }
+    .features li:hover { padding-left: 14px; }
+    .features li:hover::before { transform: scaleX(1); }
+    .features .icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--gold);
+      box-shadow: 0 6px 18px -10px rgba(31, 42, 68, .45);
+    }
+    .features .icon svg { width: 20px; height: 20px; }
+
+    /* Contact */
+    .contact {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      border-radius: 22px;
+      background: var(--navy);
+      color: var(--white);
+      margin-bottom: 0;
+    }
+    .contact-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 56px;
+    }
+    .contact h2 { color: var(--white); }
+    .contact p { margin: 0; color: rgba(255, 255, 255, .78); }
+    .agent { font-size: 1.05rem; }
+    .agent strong { display: block; color: var(--white); font-size: 1.2rem; font-weight: 600; }
+    .contact .btn { align-self: flex-start; margin-top: 8px; }
+    .contact-media { position: relative; min-height: 280px; }
+    .contact-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .contact-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, var(--navy) 0%, rgba(31, 42, 68, 0) 45%);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 6% 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 72px 5%;
+      background: rgba(15, 20, 34, .92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .5s var(--ease), visibility .5s;
+    }
+    .lightbox.is-open { opacity: 1; visibility: visible; }
+    .lightbox figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transform: scale(.94);
+      transition: transform .6s var(--ease);
+    }
+    .lightbox.is-open figure { transform: none; }
+    .lightbox img {
+      max-height: 76vh;
+      width: auto;
+      border-radius: 12px;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8);
+    }
+    .lightbox figcaption { color: var(--white); font-family: var(--serif); font-size: 1.3rem; }
+    .lightbox figcaption span { color: var(--gold); font-family: var(--sans); font-size: .85rem; margin-left: 10px; }
+    .lightbox button {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+      color: var(--white);
+      cursor: pointer;
+      transition: background .3s var(--ease), border-color .3s var(--ease);
+    }
+    .lightbox button:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+    .lightbox button svg { width: 20px; height: 20px; }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    @keyframes kenburns { to { transform: scale(1); } }
+    @keyframes rise { to { transform: translateY(0); } }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+    @keyframes drip {
+      0% { transform: scaleY(0); opacity: 1; }
+      60% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    @media (min-width: 900px) {
+      .scroll-cue { display: flex; }
+    }
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; }
+      .g-front { grid-column: span 2; grid-row: span 2; }
+      .g-living, .g-balcony { grid-column: span 2; }
+      .features-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .contact { grid-template-columns: 1fr; }
+      .contact-media { order: -1; min-height: 220px; }
+      .contact-media::before { background: linear-gradient(0deg, var(--navy) 0%, rgba(31, 42, 68, 0) 60%); }
+      .contact-body { padding: 36px 28px 40px; }
+    }
+    @media (max-width: 520px) {
+      .site-header { padding: 16px 5%; }
+      .site-header.is-scrolled { padding: 12px 5%; }
+      .brand { font-size: 1rem; }
+      .btn { padding: 10px 16px; font-size: .85rem; }
+      .hero-inner { padding: 0 5% 44px; }
+      main { padding: 72px 5% 56px; }
+      section { margin-bottom: 80px; }
+      .gallery { grid-auto-rows: 150px; gap: 10px; }
+      .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .hero-media img { transform: none; }
+      .reveal, .photo.reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">77 Birch Court <span>·</span> Unit 4</a>
+    <a class="btn" href="#contact">
+      Book a tour
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-media">
+      <img src="front.jpg" alt="Front exterior of 77 Birch Court with a brick facade, white door and green lawn" fetchpriority="high">
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow fade-up d1">Riverside Heights · Sacramento</p>
+      <h1>
+        <span class="line"><span>77 Birch Court,</span></span>
+        <span class="line"><span><em>Unit 4</em></span></span>
+      </h1>
+      <div class="hero-meta">
+        <p class="price fade-up d2"><small>Offered at</small>$315,000</p>
+        <ul class="facts" aria-label="Property facts">
+          <li class="fade-up d3">2 bed</li>
+          <li class="fade-up d3">1 bath</li>
+          <li class="fade-up d4">980 sq ft</li>
+          <li class="fade-up d4">Condo</li>
+        </ul>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#photos">Scroll</a>
+  </div>
+
+  <main>
+    <section id="photos" aria-labelledby="photos-heading">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The Gallery</p>
+          <h2 id="photos-heading">Take a look inside</h2>
+        </div>
+        <p class="section-note">Seven rooms, bright windows and new floors throughout. Tap any photo to view it full size.</p>
+      </div>
+      <div class="gallery">
+        <button type="button" class="photo reveal g-front" data-index="0">
+          <img src="front.jpg" alt="Front" loading="lazy">
+          <span class="caption">Front<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+        <button type="button" class="photo reveal g-living" data-index="1">
+          <img src="living-room.jpg" alt="Living Room" loading="lazy">
+          <span class="caption">Living Room<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+        <button type="button" class="photo reveal" data-index="2">
+          <img src="kitchen.jpg" alt="Kitchen" loading="lazy">
+          <span class="caption">Kitchen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+        <button type="button" class="photo reveal" data-index="3">
+          <img src="bedroom.jpg" alt="Bedroom" loading="lazy">
+          <span class="caption">Bedroom<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+        <button type="button" class="photo reveal" data-index="4">
+          <img src="bedroom-2.jpg" alt="Second bedroom" loading="lazy">
+          <span class="caption">Bedroom (2)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+        <button type="button" class="photo reveal" data-index="5">
+          <img src="bathroom.jpg" alt="Bathroom" loading="lazy">
+          <span class="caption">Bathroom<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+        <button type="button" class="photo reveal g-balcony" data-index="6">
+          <img src="balcony.jpg" alt="Balcony" loading="lazy">
+          <span class="caption">Balcony<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <div class="features-wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Highlights</p>
+            <h2 id="features-heading">Little things that make it home</h2>
+          </div>
+        </div>
+        <ul class="features">
+          <li class="reveal">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></span>
+            New floors 2024
+          </li>
+          <li class="reveal" style="--delay:.08s">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+            East-facing balcony
+          </li>
+          <li class="reveal" style="--delay:.16s">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 16V8h3.5a2.5 2.5 0 0 1 0 5H9"/></svg></span>
+            1 parking space
+          </li>
+          <li class="reveal" style="--delay:.24s">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+            HOA fee includes water
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-body">
+        <p class="eyebrow">Schedule a visit</p>
+        <h2 id="contact-heading">Come see it in person</h2>
+        <p class="agent"><strong>Dana Reyes</strong>Reyes Home Group</p>
+        <a class="btn" href="tel:+15550142290">
+          Call (555) 014-2290
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="contact-media">
+        <img src="living-room.jpg" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>77 Birch Court, Unit 4, Riverside Heights, Sacramento</span>
+    <span>Listed by Reyes Home Group</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button type="button" class="lb-close" aria-label="Close photo viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button type="button" class="lb-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <figure>
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 40); };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var reveals = document.querySelectorAll('.reveal');
+      document.querySelectorAll('.gallery .photo').forEach(function (el, i) {
+        el.style.setProperty('--delay', (i % 4) * 0.08 + 's');
+      });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      var photos = Array.prototype.slice.call(document.querySelectorAll('.gallery .photo'));
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCaption = document.getElementById('lb-caption');
+      var current = 0;
+      var lastFocus = null;
+
+      function show(index) {
+        current = (index + photos.length) % photos.length;
+        var img = photos[current].querySelector('img');
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.alt;
+        lbCaption.innerHTML = '';
+        lbCaption.appendChild(document.createTextNode(photos[current].querySelector('.caption').textContent));
+        var count = document.createElement('span');
+        count.textContent = (current + 1) + ' / ' + photos.length;
+        lbCaption.appendChild(count);
+      }
+      function open(index) {
+        lastFocus = document.activeElement;
+        show(index);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lightbox.querySelector('.lb-close').focus();
+      }
+      function close() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+
+      photos.forEach(function (btn, i) { btn.addEventListener('click', function () { open(i); }); });
+      lightbox.querySelector('.lb-close').addEventListener('click', close);
+      lightbox.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+      lightbox.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
